@@ -82,20 +82,36 @@ test('easy view uses saved phases, escapes text and supports bounded manual navi
   assert.ok(content.innerHTML.indexOf('id="coachLargeText"') > content.innerHTML.indexOf('class="coach-run-details"'));
   const step = get('#coachRunStep');
   assert.match(step.innerHTML, /Phase 1 of 3/);
-  assert.match(step.innerHTML, /5 min/);
+  assert.match(step.innerHTML, /0-5 min into run/);
   assert.match(step.innerHTML, /Walk &lt;then&gt; jog/);
   assert.equal(get('#coachPreviousStep').disabled, true);
   get('#coachNextStep').click();
   assert.match(step.innerHTML, /Phase 2 of 3/);
+  assert.match(step.innerHTML, /5-25 min into run/);
   assert.match(step.innerHTML, /Conversational pace/);
   get('#coachNextStep').click();
   assert.match(step.innerHTML, /cooldown/);
+  assert.match(step.innerHTML, /25-30 min into run/);
   assert.equal(get('#coachNextStep').disabled, true);
   get('#coachNextStep').click();
   assert.match(step.innerHTML, /Phase 3 of 3/);
   get('#coachPreviousStep').click();
   assert.match(step.innerHTML, /Phase 2 of 3/);
   assert.equal(JSON.stringify(saved), original);
+});
+
+test('easy view shows cumulative ranges without floating-point minute artifacts', () => {
+  const {context, content, get} = setup();
+  const saved = review();
+  saved.output.next_session.steps = [
+    {phase: 'warmup', duration_min: 0.1, target: 'Walk'},
+    {phase: 'work', duration_min: 0.2, target: 'Run'},
+    {phase: 'cooldown', duration_min: 1.7, target: 'Walk'}
+  ];
+  context.showCoachingEasyView(content, saved, () => {});
+  get('#coachNextStep').click();
+  get('#coachNextStep').click();
+  assert.match(get('#coachRunStep').innerHTML, /0.3-2 min into run/);
 });
 
 test('single-phase training disables both navigation directions', () => {

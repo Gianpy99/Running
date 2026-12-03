@@ -294,12 +294,16 @@ function showCoachingEasyView(content, review, onBack) {
   const step = content.querySelector('#coachRunStep');
   const previous = content.querySelector('#coachPreviousStep');
   const next = content.querySelector('#coachNextStep');
+  const formatMinute = value => String(Math.round((value + Number.EPSILON) * 1000) / 1000);
   function renderStep() {
     if (hasSteps) {
       const current = plan.steps[stepIndex];
+      const startMinute = plan.steps.slice(0, stepIndex)
+        .reduce((total, phase) => total + Number(phase.duration_min), 0);
+      const endMinute = startMinute + Number(current.duration_min);
       step.innerHTML = `<p>Phase ${stepIndex + 1} of ${plan.steps.length}</p>
         <h2>${coachEscape(current.phase)}</h2>
-        <p class="coach-run-duration">${coachEscape(current.duration_min)} min</p>
+        <p class="coach-run-duration">${formatMinute(startMinute)}-${formatMinute(endMinute)} min into run</p>
         <p class="coach-run-target">${coachEscape(current.target)}</p>`;
       previous.disabled = stepIndex === 0;
       next.disabled = stepIndex === plan.steps.length - 1;
