@@ -1,4 +1,4 @@
-# Coaching prompt and context, v4
+# Coaching prompt and context, v6
 
 This is a first, editable coaching contract, not a finished individualized season plan.
 The race calendar and athlete facts must be supplied by the athlete; the app cannot read
@@ -36,6 +36,11 @@ recovery is merged with nonblank request fields; older recovery is never reused 
 The coach assesses current training/races and returns exactly one timed proposal,
 rest, or a request for indispensable context. Today's readiness must be rechecked before
 a future session. It never changes the deterministic plan or operates a device.
+
+When `train` is allowed and recent execution, recovery and spacing support quality,
+the prompt favors a controlled workout with a clear objective over another easy run.
+Easy or rest recommendations should explain the specific evidence and training purpose.
+This changes the coaching instructions, not the app's readiness rules.
 
 Preparation is schedule-first, not a chat turn. For `train`, `easy` or `rest`, `questions`
 must be empty: normal pre-run checks and conditional changes belong as statements in
